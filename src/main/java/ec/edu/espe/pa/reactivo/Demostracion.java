@@ -44,14 +44,14 @@ public class Demostracion {
         Flux<String> fuente = Flux.just("A", "B", "C");
 
         System.out.printf("== doOnCancel antes de take(%d) ==%n", limite);
-        fuente.doOnCancel(() -> System.out.println("Cancelación observada en la fuente"))
+        fuente.doOnCancel(() -> System.out.println("Cancelacion observada en la fuente"))
                 .take(limite)
                 .subscribe(System.out::println, System.err::println,
                         () -> System.out.println("onComplete del consumidor"));
 
         System.out.printf("== doOnCancel después de take(%d) ==%n", limite);
         fuente.take(limite)
-                .doOnCancel(() -> System.out.println("Cancelación observada después de take"))
+                .doOnCancel(() -> System.out.println("Cancelacion observada después de take"))
                 .subscribe(System.out::println, System.err::println,
                         () -> System.out.println("onComplete del consumidor"));
     }

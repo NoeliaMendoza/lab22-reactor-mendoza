@@ -1,0 +1,9 @@
+# Salida del main temporal PruebaFase5 (Fase 5) con concatMap.
+escenario=PRUEBA_FASE_5 evento=SUSCRIPCION id=- t=403ms hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-001 t=477ms hilo=ec.edu.espe.pa.reactivo.PruebaFase5.main()
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-001 t=727ms hilo=parallel-1 detalle=INC-001 - ABIERTA
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-002 t=728ms hilo=parallel-1
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-002 t=933ms hilo=parallel-2 detalle=INC-002 - EN_PROCESO
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-003 t=934ms hilo=parallel-2
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-003 t=1137ms hilo=parallel-3 detalle=INC-003 - CERRADA
+escenario=PRUEBA_FASE_5 evento=FINALIZACION id=- t=1138ms hilo=parallel-3

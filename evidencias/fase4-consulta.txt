@@ -1,0 +1,8 @@
+# Salida del main temporal PruebaFase4 (Fase 4), copiada de la captura de la terminal.
+# Primero se llamó a consultar() sin suscribirse (traza vacía) y luego se suscribió.
+Antes de suscribirse (NORMAL): []
+escenario=NORMAL evento=INICIO_CONSULTA id=INC-001 t=187ms hilo=main
+escenario=NORMAL evento=RESULTADO id=INC-001 t=435ms hilo=parallel-1 detalle=INC-001 - ABIERTA
+Antes de suscribirse (FALLO_INC_002): []
+escenario=FALLO_INC_002 evento=INICIO_CONSULTA id=INC-002 t=1ms hilo=main
+escenario=FALLO_INC_002 evento=ERROR id=INC-002 t=250ms hilo=parallel-2 detalle=Consulta fallida: INC-002

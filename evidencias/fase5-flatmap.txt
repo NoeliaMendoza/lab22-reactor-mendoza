@@ -1,0 +1,10 @@
+# Salida del main temporal PruebaFase5 (Fase 5) con flatMap en lugar de concatMap,
+# copiada de la captura de la terminal. Después se restauró concatMap.
+escenario=PRUEBA_FASE_5 evento=SUSCRIPCION id=- t=180ms hilo=main
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-001 t=223ms hilo=main
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-002 t=240ms hilo=main
+escenario=PRUEBA_FASE_5 evento=INICIO_CONSULTA id=INC-003 t=241ms hilo=main
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-002 t=464ms hilo=parallel-2 detalle=INC-002 - EN_PROCESO
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-001 t=469ms hilo=parallel-1 detalle=INC-001 - ABIERTA
+escenario=PRUEBA_FASE_5 evento=DATO_EMITIDO id=INC-003 t=470ms hilo=parallel-1 detalle=INC-003 - CERRADA
+escenario=PRUEBA_FASE_5 evento=FINALIZACION id=- t=471ms hilo=parallel-1

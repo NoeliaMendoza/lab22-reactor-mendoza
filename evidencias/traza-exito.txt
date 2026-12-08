@@ -1,0 +1,13 @@
+﻿escenario=EXITO | evento=SUSCRIPCION | id=- | t=  752 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=EXITO | evento=INICIO_CONSULTA | id=INC-001 | t=  761 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=EXITO | evento=MAIN_LIBRE | id=- | t=  811 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=EXITO | evento=DATO_EMITIDO | id=INC-001 | t= 1055 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=EXITO | evento=CONSUMIDOR_RECIBE | id=INC-001 | t= 1059 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=EXITO | evento=INICIO_CONSULTA | id=INC-002 | t= 1060 ms | hilo=parallel-1
+escenario=EXITO | evento=DATO_EMITIDO | id=INC-002 | t= 1271 ms | hilo=parallel-2 | detalle=INC-002 - EN_PROCESO
+escenario=EXITO | evento=CONSUMIDOR_RECIBE | id=INC-002 | t= 1271 ms | hilo=parallel-2 | detalle=INC-002 - EN_PROCESO
+escenario=EXITO | evento=INICIO_CONSULTA | id=INC-003 | t= 1272 ms | hilo=parallel-2
+escenario=EXITO | evento=DATO_EMITIDO | id=INC-003 | t= 1494 ms | hilo=parallel-3 | detalle=INC-003 - CERRADA
+escenario=EXITO | evento=CONSUMIDOR_RECIBE | id=INC-003 | t= 1495 ms | hilo=parallel-3 | detalle=INC-003 - CERRADA
+escenario=EXITO | evento=FINALIZACION | id=- | t= 1496 ms | hilo=parallel-3
+escenario=EXITO | evento=CONSUMIDOR_COMPLETA | id=- | t= 1497 ms | hilo=parallel-3

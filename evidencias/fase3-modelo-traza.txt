@@ -1,0 +1,6 @@
+# Salida del main temporal PruebaFase3 (Fase 3), copiada de la captura de la terminal.
+# El main temporal se eliminó del proyecto al cerrar la fase, como indica la guía.
+Resumen: INC-002 - EN_PROCESO
+Validación: El estado es obligatorio
+escenario=PRUEBA evento=SUSCRIPCION id=- t=0ms hilo=main
+escenario=PRUEBA evento=DATO_EMITIDO id=INC-002 t=22ms hilo=main detalle=INC-002 - EN_PROCESO

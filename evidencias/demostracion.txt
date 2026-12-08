@@ -7,7 +7,7 @@ onError falla en 3
 Recibido: hola desde parallel-1
 == doOnCancel antes de take(1) ==
 A
-Cancelación observada en la fuente
+Cancelacion observada en la fuente
 onComplete del consumidor
 == doOnCancel después de take(1) ==
 A
@@ -16,7 +16,7 @@ onComplete del consumidor
 A
 B
 C
-Cancelación observada en la fuente
+Cancelacion observada en la fuente
 onComplete del consumidor
 == doOnCancel después de take(3) ==
 A

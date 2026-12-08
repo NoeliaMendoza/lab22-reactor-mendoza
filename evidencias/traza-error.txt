@@ -1,0 +1,8 @@
+﻿escenario=ERROR | evento=SUSCRIPCION | id=- | t=  402 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=INICIO_CONSULTA | id=INC-001 | t=  406 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=MAIN_LIBRE | id=- | t=  435 ms | hilo=ec.edu.espe.pa.reactivo.App.main()
+escenario=ERROR | evento=DATO_EMITIDO | id=INC-001 | t=  703 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=CONSUMIDOR_RECIBE | id=INC-001 | t=  706 ms | hilo=parallel-1 | detalle=INC-001 - ABIERTA
+escenario=ERROR | evento=INICIO_CONSULTA | id=INC-002 | t=  722 ms | hilo=parallel-1
+escenario=ERROR | evento=ERROR | id=- | t=  981 ms | hilo=parallel-2 | detalle=IllegalStateException: Consulta fallida: INC-002
+escenario=ERROR | evento=CONSUMIDOR_ERROR | id=- | t=  984 ms | hilo=parallel-2 | detalle=Consulta fallida: INC-002

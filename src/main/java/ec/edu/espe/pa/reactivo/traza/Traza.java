@@ -25,12 +25,11 @@ public final class Traza {
     public void registrar(String evento, String id, String detalle) {
         long tiempoTranscurrido = reloj.now(TimeUnit.MILLISECONDS) - inicio;
         String hilo = Thread.currentThread().getName();
-        String linea = "escenario=" + escenario
-                + " evento=" + evento
-                + " id=" + (id == null ? "-" : id)
-                + " t=" + tiempoTranscurrido + "ms"
-                + " hilo=" + hilo
-                + (detalle == null ? "" : " detalle=" + detalle);
+        String linea = "escenario=%s | evento=%s | id=%s | t=%5d ms | hilo=%s".formatted(
+                escenario, evento, id == null ? "-" : id, tiempoTranscurrido, hilo);
+        if (detalle != null) {
+            linea += " | detalle=" + detalle;
+        }
         lineas.add(linea);
         System.out.println(linea);
     }
