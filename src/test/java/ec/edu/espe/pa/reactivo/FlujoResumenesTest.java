@@ -4,33 +4,38 @@ import ec.edu.espe.pa.reactivo.flujo.FlujoResumenes;
 import ec.edu.espe.pa.reactivo.servicio.ModoSimulacion;
 import ec.edu.espe.pa.reactivo.servicio.ServicioIncidencias;
 import ec.edu.espe.pa.reactivo.traza.Traza;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Flux;
 import reactor.core.scheduler.Schedulers;
 import reactor.test.StepVerifier;
+import reactor.test.publisher.PublisherProbe;
 
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FlujoResumenesTest {
+    private static final Duration DEMORA_ESPERADA = Duration.ofMillis(200);
     private static final Duration ANTES_DE_ENTREGA = Duration.ofMillis(199);
     private static final Duration UN_MILISEGUNDO = Duration.ofMillis(1);
     private static final Duration TIEMPO_MAXIMO = Duration.ofSeconds(2);
 
-    private static Flux<String> crearFlujo(ModoSimulacion modo, String escenario,
-                                           AtomicReference<Traza> trazaCreada) {
+    private static Flux<String> crearFlujo(
+            ModoSimulacion modo, String escenario, AtomicReference<Traza> trazaCreada) {
         Traza traza = new Traza(escenario, Schedulers.parallel());
         trazaCreada.set(traza);
-        return new FlujoResumenes(new ServicioIncidencias(modo, traza), traza).resumenes();
+        ServicioIncidencias servicio = new ServicioIncidencias(modo, traza);
+        return new FlujoResumenes(servicio, traza).resumenes();
     }
 
     @Test
-    @Disabled("Activa esta prueba cuando esté completo FlujoResumenes")
     void exitoEmiteLasTresLineasEnOrdenYCompleta() {
         AtomicReference<Traza> traza = new AtomicReference<>();
+
         StepVerifier.withVirtualTime(() -> crearFlujo(ModoSimulacion.NORMAL, "EXITO", traza))
                 .expectSubscription()
                 .expectNoEvent(ANTES_DE_ENTREGA)
@@ -47,18 +52,55 @@ class FlujoResumenesTest {
     }
 
     @Test
-    @Disabled("Pendiente del paso 7.2")
     void errorEnInc002SePropagaYNoSeEmiteInc003() {
-        // TODO: usa crearFlujo con FALLO_INC_002 dentro del proveedor de withVirtualTime.
-        // Comprueba el primer resumen, el tipo y mensaje del error y que INC-003 no figure en la traza.
-        fail("Completa el escenario de error");
+        AtomicReference<Traza> traza = new AtomicReference<>();
+
+        StepVerifier.withVirtualTime(() ->
+                        crearFlujo(ModoSimulacion.FALLO_INC_002, "ERROR", traza))
+                .expectSubscription()
+                .thenAwait(DEMORA_ESPERADA)
+                .expectNext("INC-001 - ABIERTA")
+                .expectNoEvent(ANTES_DE_ENTREGA)
+                .thenAwait(UN_MILISEGUNDO)
+                .expectErrorSatisfies(error -> {
+                    assertInstanceOf(IllegalStateException.class, error);
+                    assertEquals("Consulta fallida: INC-002", error.getMessage());
+                })
+                .verify(TIEMPO_MAXIMO);
+
+        assertFalse(
+                traza.get().lineas().stream().anyMatch(linea -> linea.contains("INC-003")),
+                "INC-003 debe quedar sin consultar después del fallo de INC-002"
+        );
     }
 
     @Test
-    @Disabled("Pendiente del paso 7.3")
     void cancelacionTrasLaPrimeraLineaLlegaALaFuente() {
-        // TODO: envuelve el flujo con PublisherProbe y usa thenCancel tras el primer resumen.
-        // Comprueba la cancelación en la sonda y que no se inició la segunda consulta.
-        fail("Completa el escenario de cancelación");
+        AtomicReference<Traza> traza = new AtomicReference<>();
+        AtomicReference<PublisherProbe<String>> sondaCreada = new AtomicReference<>();
+
+        StepVerifier.withVirtualTime(() -> {
+                    Flux<String> flujo = crearFlujo(ModoSimulacion.NORMAL, "CANCELACION", traza);
+                    PublisherProbe<String> sonda = PublisherProbe.of(flujo);
+                    sondaCreada.set(sonda);
+                    return sonda.flux();
+                })
+                .expectSubscription()
+                .thenAwait(DEMORA_ESPERADA)
+                .expectNext("INC-001 - ABIERTA")
+                .thenCancel()
+                .verify(TIEMPO_MAXIMO);
+
+        sondaCreada.get().assertWasCancelled();
+
+        assertTrue(
+                traza.get().lineas().stream()
+                        .anyMatch(linea -> linea.contains("evento=CANCELACION")),
+                "La traza debe registrar el evento CANCELACION"
+        );
+        assertFalse(
+                traza.get().lineas().stream().anyMatch(linea -> linea.contains("INC-002")),
+                "INC-002 debe quedar sin consultar después de cancelar"
+        );
     }
 }
